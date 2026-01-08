@@ -50,7 +50,7 @@ exports.inviteMember = async (req, res) => {
     } else {
       // Send invite email (placeholder for SendGrid/Resend integration)
       const workspace = await Workspace.findById(user.workspace);
-      const inviteLink = `http://localhost:3000/signup?inviteCode=${workspace.inviteCode}`;
+      const inviteLink = `https://taskmanager-dhzz.onrender.com/signup?inviteCode=${workspace.inviteCode}`;
       // TODO: Integrate with SendGrid/Resend to send email
       console.log(`Invite link: ${inviteLink}`);
       res.json({ message: "Invite sent" });
