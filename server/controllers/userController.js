@@ -1,6 +1,8 @@
 const User = require("../models/User");
+const Workspace = require("../models/Workspace");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
+const crypto = require("crypto");
 
 // Signup controller
 exports.signup = async (req, res) => {
@@ -20,6 +22,20 @@ exports.signup = async (req, res) => {
       password: hashedPassword
     });
 
+    await newUser.save();
+
+    // Create a personal workspace for the new user
+    const inviteCode = crypto.randomBytes(16).toString("hex");
+    const workspace = new Workspace({
+      name: `${name}'s Workspace`,
+      members: [newUser._id],
+      inviteCode,
+    });
+
+    await workspace.save();
+
+    // Update user's workspace reference
+    newUser.workspace = workspace._id;
     await newUser.save();
 
     // Create JWT token
